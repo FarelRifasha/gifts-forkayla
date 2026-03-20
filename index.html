@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love PIN</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#0c0033,#1b004d);
+  font-family:Poppins,sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+/* HEART FALL */
+.heart{
+  position:absolute;
+  color:pink;
+  animation:fall linear infinite;
+  font-size:20px;
+}
+
+@keyframes fall{
+  from{
+    transform:translateY(-10vh);
+    opacity:1;
+  }
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* BOX */
+.container{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+  transition:.3s;
+}
+
+/* SHAKE ERROR */
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-8px);}
+  50%{transform:translateX(8px);}
+  75%{transform:translateX(-8px);}
+  100%{transform:translateX(0);}
+}
+
+.container.shake{
+  animation:shake .4s;
+  box-shadow:0 0 25px red;
+}
+
+/* SUCCESS UNLOCK */
+@keyframes unlock{
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 0 pink;
+  }
+  50%{
+    transform:scale(1.1);
+    box-shadow:0 0 40px pink;
+  }
+  100%{
+    transform:scale(8);
+    opacity:0;
+  }
+}
+
+.container.success{
+  animation:unlock .8s forwards;
+}
+
+.clue{
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:15px;
+}
+
+/* PIN DOT */
+.pin-display{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:15px 0;
+}
+
+.dot{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#aaa;
+}
+
+.dot.active{
+  background:pink;
+}
+
+/* KEYPAD */
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+button{
+  padding:15px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:#ffffff22;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffffff44;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Masukin PIN dulu yaa 🥺</h2>
+  <p>Coba tebak passwordnya,<br><i>i bet u know! 😁💕</i></p>
+  <div class="clue">Clue: Tanggal & bulan pertemanan kita ♡</div>
+
+  <div class="pin-display">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="keypad" id="keypad"></div>
+</div>
+
+<script>
+const correctPIN="2006";
+let input="";
+
+const keypad=document.getElementById("keypad");
+const dots=document.querySelectorAll(".dot");
+const container=document.querySelector(".container");
+
+/* CREATE BUTTON */
+[1,2,3,4,5,6,7,8,9,"",0].forEach(num=>{
+  const btn=document.createElement("button");
+  btn.innerText=num;
+
+  if(num!==""){
+    btn.onclick=()=>press(num);
+  }else{
+    btn.style.visibility="hidden";
+  }
+
+  keypad.appendChild(btn);
+});
+
+function press(num){
+  if(input.length<4){
+    input+=num;
+    dots[input.length-1].classList.add("active");
+  }
+
+  if(input.length===4){
+    setTimeout(checkPIN,300);
+  }
+}
+
+function checkPIN(){
+
+  if(input===correctPIN){
+
+    container.classList.add("success");
+
+    setTimeout(()=>{
+      window.location.replace("game.html");
+    },800);
+
+  }else{
+
+    container.classList.add("shake");
+
+    setTimeout(()=>{
+      container.classList.remove("shake");
+    },400);
+  }
+
+  input="";
+  dots.forEach(d=>d.classList.remove("active"));
+}
+
+/* HEART SPAWN */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>

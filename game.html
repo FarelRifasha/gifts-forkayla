@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Love Game</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(180deg,#140033,#000);
+  font-family:Poppins,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:white;
+}
+
+/* TITLE */
+h2{
+  margin-top:20px;
+}
+
+/* GRID 4x4 */
+.game{
+  display:grid;
+  grid-template-columns:repeat(4,75px);
+  gap:12px;
+  margin-top:30px;
+}
+
+/* CARD */
+.card{
+  width:75px;
+  height:75px;
+  background:#ffffff22;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:32px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.35s;
+}
+
+.card.open{
+  background:#ff6fa5;
+  transform:scale(1.05);
+}
+
+.card.matched{
+  background:#ff2e88;
+  cursor:default;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Cocokin semua pasangan ❤️</h2>
+
+<div class="game" id="game"></div>
+
+<script>
+
+/* 8 PASANG = 16 CARD */
+const emojis=[
+"❤️","🌸","💖","✨",
+"🥰","💘","🌷","💕",
+"❤️","🌸","💖","✨",
+"🥰","💘","🌷","💕"
+];
+
+let first=null;
+let lock=false;
+let matchCount=0;
+
+const game=document.getElementById("game");
+
+/* SHUFFLE */
+emojis.sort(()=>Math.random()-0.5);
+
+/* CREATE CARD */
+emojis.forEach(emoji=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.dataset.emoji=emoji;
+  card.innerHTML="❓";
+
+  card.onclick=()=>flip(card);
+
+  game.appendChild(card);
+});
+
+function flip(card){
+
+  if(lock) return;
+  if(card.classList.contains("matched")) return;
+  if(card===first) return;
+
+  card.innerHTML=card.dataset.emoji;
+  card.classList.add("open");
+
+  if(!first){
+    first=card;
+    return;
+  }
+
+  if(first.dataset.emoji===card.dataset.emoji){
+
+    first.classList.add("matched");
+    card.classList.add("matched");
+
+    matchCount++;
+    first=null;
+
+    if(matchCount===8){
+      winGame();
+    }
+
+  }else{
+
+    lock=true;
+
+    setTimeout(()=>{
+      card.innerHTML="❓";
+      first.innerHTML="❓";
+
+      card.classList.remove("open");
+      first.classList.remove("open");
+
+      first=null;
+      lock=false;
+    },700);
+  }
+}
+
+/* WIN */
+function winGame(){
+
+  document.body.innerHTML=`
+  <h1>❤️ Semua Cocok ❤️</h1>
+  <p>Kamu berhasil buka sesuatu...</p>
+  `;
+
+  setTimeout(()=>{
+    window.location.replace("apresiasi.html");
+  },2000);
+}
+
+</script>
+
+</body>
+</html>

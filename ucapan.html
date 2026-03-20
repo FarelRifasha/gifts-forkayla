@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Terimakasih ❤️</title>
+
+<style>
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ff9ecb,#ffc1da,#ffd6e7);
+  font-family:Poppins,sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:40px 15px;
+  overflow-x:hidden;
+  opacity:1;
+}
+
+/* PAPER */
+.paper{
+  background:white;
+  max-width:520px;
+  width:100%;
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+  opacity:0;
+  transform:translateY(50px);
+  animation:openPaper 1.5s forwards;
+}
+
+@keyframes openPaper{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+h1{
+  text-align:center;
+  color:#ff4d88;
+}
+
+/* MESSAGE */
+.message{
+  margin-top:25px;
+  line-height:1.9;
+  color:#444;
+  font-size:16px;
+  white-space:pre-line;
+  min-height:200px;
+}
+
+/* BUTTON */
+.nextBtn{
+  margin-top:40px;
+  display:none;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d88;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nextBtn:hover{
+  transform:scale(1.05);
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="paper">
+
+<h1>Ucapan Terimakasih  🎉</h1>
+
+<div id="text" class="message"></div>
+
+<button class="nextBtn" id="finishBtn">
+❤️ Makasih Udah Baca
+</button>
+
+</div>
+
+<script>
+
+/* ===== UCAPAN ===== */
+const message = `
+surat by refqiiii😁
+
+aku cuma mau bilang key jangan pernah engrasa sendiri key kalo kamu butuh sesuatu atau teman cerita atau lain-lain ada aku kok key
+aku bisa dengerin cerita kamu kok key
+
+dan makasih ya udah jadi temen baik aku key selama ini key aku seneng banget punya temen kek kamu dan aku harap hari hari kamu di sertain kebahagiaan dan semua keinginan mu di wujudkan Allah 😆
+
+intinya mah tenang aja key kamu ga sendirian kalo butuh apa apa bisa kabarin aku aja key😊
+
+btw kalo ada salah huruf atau kata maklumin ya soalnya aku bikin ini mendadak wkwkwk
+`;
+
+let i = 0;
+const speed = 35;
+const textDiv = document.getElementById("text");
+const btn = document.getElementById("finishBtn");
+
+/* ===== TYPING EFFECT ===== */
+function typing(){
+  if(i < message.length){
+    textDiv.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typing,speed);
+  }else{
+    btn.style.display="block";
+    startConfetti();
+  }
+}
+
+typing();
+
+/* ===== CONFETTI ===== */
+function startConfetti(){
+  for(let i=0;i<40;i++){
+    let conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    conf.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(conf);
+  }
+}
+
+/* ===== BUTTON → ENDING ===== */
+btn.addEventListener("click",()=>{
+
+  btn.disabled = true;
+
+  document.body.style.transition="opacity 1s";
+  document.body.style.opacity="0";
+
+  setTimeout(()=>{
+    window.location.replace("ending.html");
+  },1000);
+
+});
+
+</script>
+
+</body>
+</html> 

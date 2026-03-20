@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 🌸</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ecb,#ffc1da,#ffd6e7);
+  font-family:Poppins,sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  width:320px;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);
+  animation:fade 1.5s ease;
+}
+
+h1{
+  color:#ff4d88;
+}
+
+p{
+  color:#444;
+  line-height:1.6;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d88;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* animation */
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Kamu Hebat ❤️</h1>
+
+<p>
+Makasih ya udah nyelesain semuanya sampai sini.  
+Ga semua orang bakal sabar buat lanjut sejauh ini 🤍  
+
+Ada satu hal lagi yang pengen aku tunjukin ke kamu...
+</p>
+
+<button onclick="lanjut()">Lanjut 💌</button>
+</div>
+
+<script>
+function lanjut(){
+  document.body.style.opacity="0";
+  document.body.style.transition="1s";
+
+  setTimeout(()=>{
+    window.location.replace("ucapan.html");
+  },800);
+}
+</script>
+
+</body>
+</html>

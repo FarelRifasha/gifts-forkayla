@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing Letter</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ecb,#ffc1da,#ffd6e7);
+  font-family:"Courier New", monospace;
+  overflow:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+.decor{
+  position:absolute;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:0;
+}
+
+.item{
+  position:absolute;
+  animation:floatUp linear infinite;
+  opacity:.7;
+  font-size:18px;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:0;}
+  20%{opacity:.8;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* ================= CLOSING ================= */
+.closing-card{
+  position:relative;
+  z-index:2;
+  background:white;
+  padding:45px 35px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  opacity:0;
+  transform:translateY(40px);
+  transition:1.5s;
+  max-width:320px;
+}
+
+.closing-card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.heart{
+  font-size:40px;
+  margin:20px 0;
+  animation:beat 1.5s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+.sign{
+  font-weight:bold;
+  margin-top:10px;
+  display:block;
+}
+
+/* BUTTON */
+.nextSlideBtn{
+  margin-top:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nextSlideBtn:hover{
+  transform:scale(1.08);
+}
+
+/* ================= MEMORY SLIDE ================= */
+
+.memorySlide{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ffd6e7,#ffc1da);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:1s;
+}
+
+.memorySlide.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.memorySlide h1{
+  margin-bottom:10px;
+}
+
+.memoryBox{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.memoryBox img {
+  width: 130px;
+  height: 170px;
+  object-fit: cover;
+  object-position: top; /* Ini akan memastikan bagian kepala tidak terpotong */
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  transition: .4s;
+}
+
+.memoryBox img:hover{
+  transform:scale(1.1) rotate(2deg);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="decor" id="decor"></div>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing-card" id="card">
+  <h2>Thank You For Reading 🤍</h2>
+
+  <p>
+    Semoga hari kamu selalu dipenuhi hal-hal baik,<br>
+    dan senyum kamu ga pernah hilang.
+  </p>
+
+  <div class="heart">🤍</div>
+
+  <span class="sign">
+    — From: Bongskuy Cina Ganteng
+  </span>
+
+  <button class="nextSlideBtn" onclick="nextSlide()">
+    Lihat Kenangan Kita ➜
+  </button>
+</div>
+
+<!-- ===== MEMORY SLIDE ===== -->
+<div class="memorySlide" id="memorySlide">
+
+  <h1>Kenangan Kita 📸</h1>
+
+  <p>
+    Semua moment kecil ini,
+    jadi bagian cerita yang ga akan gampang dilupain.
+  </p>
+
+  <div class="memoryBox">
+    <img src="img/bonge1.jpg">
+    <img src="img/bonge2.jpg">
+    <img src="img/bonge3.jpg">
+    <img src="img/bonge4.jpg">
+    <img src="img/bonge5.jpg">
+    <img src="img/bonge6.jpg">
+  </div>
+
+</div>
+
+<script>
+
+/* BACKGROUND FLOAT */
+const decor=document.getElementById("decor");
+const icons=["🤍","🌸","✨","💗","💮"];
+
+for(let i=0;i<30;i++){
+  let el=document.createElement("div");
+  el.className="item";
+  el.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  el.style.left=Math.random()*100+"%";
+  el.style.animationDuration=(6+Math.random()*6)+"s";
+  el.style.animationDelay=Math.random()*5+"s";
+  decor.appendChild(el);
+}
+
+/* SHOW CARD */
+const card = document.getElementById("card");
+const music = document.getElementById("bgMusic");
+
+setTimeout(() => {
+  card.classList.add("show");
+}, 800);
+
+/* NEXT SLIDE & PLAY MUSIC */
+function nextSlide() {
+  // Musik diputar di sini karena ada interaksi klik dari user
+  music.volume = 0.6; 
+  music.play().catch(error => {
+    console.log("Musik gagal diputar: ", error);
+  });
+
+  // Animasi transisi kartu
+  card.style.opacity = "0";
+  card.style.transform = "translateX(-100px)";
+
+  setTimeout(() => {
+    document.getElementById("memorySlide").classList.add("show");
+  }, 600);
+}
+
+function nextSlide() {
+  const music = document.getElementById("bgMusic");
+  const card = document.getElementById("card");
+
+  // Mainkan lagu
+  music.volume = 0.6;
+  music.play().catch(error => {
+    console.log("Gagal putar musik, cek nama file:", error);
+  });
+
+  // Transisi slide
+  card.style.opacity = "0";
+  card.style.transform = "translateX(-100px)";
+
+  setTimeout(() => {
+    document.getElementById("memorySlide").classList.add("show");
+  }, 600);
+}
+</script>
+<audio id="bgMusic" src="music/tulus.mp3"></audio>
+
+</body>
+</html> 
